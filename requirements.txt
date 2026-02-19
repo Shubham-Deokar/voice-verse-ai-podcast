@@ -2,7 +2,7 @@ gradio
 pymupdf
 sentence-transformers
 faiss-cpu
-google-generativeai
+google-genai
 gTTS
 python-docx
 pydub
