@@ -1,14 +1,14 @@
-import google.generativeai as genai
+import os
+from google import genai
 
-genai.configure(api_key="YOUR_GEMINI_API_KEY")
-model = genai.GenerativeModel("gemini-1.5-flash")
+client = genai.Client(api_key=os.environ.get("GEMINI_API_KEY"))
 
 def generate_script(context, format_type="podcast"):
     prompts = {
         "podcast": f"""You are a podcast scriptwriter. Based ONLY on the following content, 
         write an engaging 2-host podcast script with:
         - Intro (host greetings + topic teaser)
-        - Body (3–4 key discussion points from the content)
+        - Body (3-4 key discussion points from the content)
         - Conclusion (summary + takeaway)
         Keep it conversational. Label speakers as HOST1 and HOST2.
         
@@ -22,5 +22,9 @@ def generate_script(context, format_type="podcast"):
         as if for an audiobook. Include intro, key points, and conclusion.
         Content: {context}"""
     }
-    response = model.generate_content(prompts[format_type])
+    
+    response = client.models.generate_content(
+        model="gemini-2.0-flash",
+        contents=prompts[format_type]
+    )
     return response.text
