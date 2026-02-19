@@ -1,0 +1,11 @@
+gradio
+pymupdf
+langchain
+langchain-community
+sentence-transformers
+faiss-cpu
+google-generativeai
+edge-tts
+python-docx
+pydub
+numpy
