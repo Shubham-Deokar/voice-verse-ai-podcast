@@ -7,3 +7,4 @@ gTTS
 python-docx
 pydub
 numpy
+huggingface_hub
