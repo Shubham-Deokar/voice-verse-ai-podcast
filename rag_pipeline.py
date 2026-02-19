@@ -34,23 +34,32 @@ def build_index(text):
     index.add(np.array(embeddings))
     return index, chunks
 
-def retrieve(query, index, chunks, top_k=None):
-    # Dynamically scale top_k based on document size
+def retrieve(query, index, chunks, top_k=None, max_chars=6000):
     total_chunks = len(chunks)
 
     if top_k is None:
         if total_chunks <= 10:
-            top_k = 5          # small doc: ~4 pages
+            top_k = 5
         elif total_chunks <= 30:
-            top_k = 10         # medium doc: ~10 pages
+            top_k = 10
         elif total_chunks <= 60:
-            top_k = 16         # large doc: ~20 pages
+            top_k = 16
         else:
-            top_k = 20         # very large doc: 30+ pages
+            top_k = 20
 
-    # Never retrieve more chunks than exist
     top_k = min(top_k, total_chunks)
 
     query_vec = embedder.encode([query])
     _, indices = index.search(np.array(query_vec), top_k)
-    return " ".join([chunks[i] for i in indices[0]])
+    
+    # Build context but stop before exceeding max_chars
+    context_parts = []
+    total_chars = 0
+    for i in indices[0]:
+        chunk = chunks[i]
+        if total_chars + len(chunk) > max_chars:
+            break
+        context_parts.append(chunk)
+        total_chars += len(chunk)
+    
+    return " ".join(context_parts)
