@@ -403,7 +403,6 @@ with gr.Blocks(css=custom_css, title="VoiceVerse") as demo:
             )
 
             gr.HTML('<div class="divider"></div>')
-            gr.HTML('<p class="section-label">02 — Focus Topic</p>')
             topic_input = gr.Textbox(
                 label="What should the audio focus on?",
                 placeholder="Leave blank for full document overview, or type a specific topic e.g. 'financial risks', 'conclusions', 'methodology'",
