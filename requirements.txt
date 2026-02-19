@@ -3,8 +3,7 @@ pymupdf
 sentence-transformers
 faiss-cpu
 google-generativeai
-edge-tts
+gTTS
 python-docx
 pydub
 numpy
-nest_asyncio
