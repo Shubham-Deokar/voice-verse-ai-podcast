@@ -13,7 +13,7 @@ def extract_text(file_path):
     elif file_path.endswith(".docx"):
         doc = Document(file_path)
         return " ".join(p.text for p in doc.paragraphs)
-    else:  # .txt
+    else:
         with open(file_path, "r", encoding="utf-8") as f:
             return f.read()
 
@@ -34,7 +34,23 @@ def build_index(text):
     index.add(np.array(embeddings))
     return index, chunks
 
-def retrieve(query, index, chunks, top_k=5):
+def retrieve(query, index, chunks, top_k=None):
+    # Dynamically scale top_k based on document size
+    total_chunks = len(chunks)
+
+    if top_k is None:
+        if total_chunks <= 10:
+            top_k = 5          # small doc: ~4 pages
+        elif total_chunks <= 30:
+            top_k = 10         # medium doc: ~10 pages
+        elif total_chunks <= 60:
+            top_k = 16         # large doc: ~20 pages
+        else:
+            top_k = 20         # very large doc: 30+ pages
+
+    # Never retrieve more chunks than exist
+    top_k = min(top_k, total_chunks)
+
     query_vec = embedder.encode([query])
     _, indices = index.search(np.array(query_vec), top_k)
     return " ".join([chunks[i] for i in indices[0]])
