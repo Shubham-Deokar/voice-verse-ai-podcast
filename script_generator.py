@@ -7,8 +7,13 @@ client = InferenceClient(
 )
 
 def generate_script(context, format_type="podcast"):
-    
-    # Estimate content size to guide LLM response length
+
+    # Safety cap — trim context if still too long
+    # Llama 3.3 70B has ~128k context but API providers
+    # often have lower limits on free tier
+    if len(context) > 5000:
+        context = context[:5000] + "..."
+
     word_count = len(context.split())
     if word_count > 3000:
         length_instruction = "This is a large document. Cover all major themes comprehensively. Write a longer, detailed script."
