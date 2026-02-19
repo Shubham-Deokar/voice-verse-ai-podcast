@@ -37,8 +37,10 @@ with gr.Blocks(title="VoiceVerse – Document to Audio") as demo:
             format_select = gr.Dropdown(["podcast", "debate", "narration"], 
                                        label="Output Format", value="podcast")
             voice_select = gr.Dropdown(
-                ["en-US-JennyNeural", "en-US-GuyNeural", "en-IN-NeerjaNeural"],
-                label="Voice", value="en-US-JennyNeural")
+                choices=["en", "en-uk", "en-au", "en-in"],
+                label="Voice Accent",
+                value="en"
+            )
             generate_btn = gr.Button("🎧 Generate Audio", variant="primary")
         
         with gr.Column():
