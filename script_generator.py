@@ -2,7 +2,7 @@ import os
 from huggingface_hub import InferenceClient
 
 client = InferenceClient(
-    provider="nebius",
+    provider="novita",
     api_key=os.environ.get("HF_TOKEN")
 )
 
