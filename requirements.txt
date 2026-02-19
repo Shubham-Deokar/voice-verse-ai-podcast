@@ -1,7 +1,5 @@
 gradio
 pymupdf
-langchain
-langchain-community
 sentence-transformers
 faiss-cpu
 google-generativeai
