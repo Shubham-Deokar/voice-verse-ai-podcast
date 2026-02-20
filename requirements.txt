@@ -8,3 +8,5 @@ python-docx
 pydub
 numpy
 huggingface_hub
+requests
+beautifulsoup4
