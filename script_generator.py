@@ -6,11 +6,16 @@ client = InferenceClient(
     api_key=os.environ.get("HF_TOKEN")
 )
 
-def generate_script(context, format_type="podcast"):
+# NEW — style instructions mapping
+STYLE_INSTRUCTIONS = {
+    "Casual & Conversational": "Use a relaxed, friendly tone. Speak like two friends discussing the topic over coffee.",
+    "News Style": "Use a formal, authoritative tone. Speak like professional news anchors presenting a story.",
+    "Academic Lecture": "Use a structured, educational tone. Explain concepts clearly as if teaching students.",
+    "Storytelling": "Use a narrative, engaging tone. Build the content like a story with tension and resolution."
+}
 
-    # Safety cap — trim context if still too long
-    # Llama 3.3 70B has ~128k context but API providers
-    # often have lower limits on free tier
+def generate_script(context, format_type="podcast", style="Casual & Conversational"):
+
     if len(context) > 5000:
         context = context[:5000] + "..."
 
@@ -25,6 +30,9 @@ def generate_script(context, format_type="podcast"):
         length_instruction = "Cover the main points clearly."
         max_tokens = 1024
 
+    # NEW — get style instruction
+    style_instruction = STYLE_INSTRUCTIONS.get(style, STYLE_INSTRUCTIONS["Casual & Conversational"])
+
     prompts = {
         "podcast": f"""You are a podcast scriptwriter. Write an engaging 2-host podcast script 
         based ONLY on the following content.
@@ -34,7 +42,7 @@ def generate_script(context, format_type="podcast"):
         - No stage directions, no [Intro Music], no [Pause], no asterisks, no brackets at all
         - Only include actual spoken dialogue
         - Structure: intro, multiple discussion points covering ALL themes, conclusion
-        - Keep it conversational and engaging
+        - {style_instruction}
         - {length_instruction}
         
         Content: {context}""",
@@ -45,17 +53,19 @@ def generate_script(context, format_type="podcast"):
         - Label speakers as PRO: and CON: only
         - No stage directions, no brackets, no asterisks
         - Only actual spoken dialogue
-        - Include opening statements, multiple rebuttals covering ALL themes, closing arguments
+        - Include opening statements, rebuttals, closing arguments
+        - {style_instruction}
         - {length_instruction}
         
         Content: {context}""",
 
-        "narration": f"""Write a clear engaging audiobook-style narration based ONLY on this content.
+        "narration": f"""Write a clear engaging narration based ONLY on this content.
         
         Rules:
         - No stage directions, no brackets, no asterisks
         - Only the actual narration text
         - Cover ALL major themes with intro, detailed body, conclusion
+        - {style_instruction}
         - {length_instruction}
         
         Content: {context}"""
