@@ -4,20 +4,6 @@ from rag_pipeline import extract_text, extract_from_url, build_index, retrieve
 from script_generator import generate_script
 from tts_engine import text_to_speech
 
-def estimate_duration(file, url):
-    try:
-        if file is not None:
-            text = extract_text(file.name)
-        elif url and url.strip():
-            text = extract_from_url(url.strip())
-        else:
-            return ""
-        words = len(text.split())
-        minutes = round(words / 130)
-        return f"📊 ~{words} words → estimated audio: {minutes}–{minutes+2} mins"
-    except:
-        return ""
-
 def process_document(file, url_input, topic_query, format_type, style):
     try:
         # Determine source — file takes priority over URL
@@ -273,15 +259,6 @@ with gr.Blocks(css=custom_css, title="VoiceVerse") as demo:
                 lines=1
             )
 
-            # NEW — duration estimate
-            duration_label = gr.Textbox(
-                label="",
-                interactive=False,
-                visible=True,
-                lines=1,
-                placeholder=""
-            )
-
             gr.HTML('<div class="divider"></div>')
             topic_input = gr.Textbox(
                 label="What should the audio focus on?",
@@ -366,10 +343,6 @@ with gr.Blocks(css=custom_css, title="VoiceVerse") as demo:
         <span class="footer-tag">RAG + Llama 3.3 70B + gTTS · Deployed on HF Spaces</span>
     </div>
     """)
-
-    # Update duration estimate when file or URL changes
-    file_input.change(fn=estimate_duration, inputs=[file_input, url_input], outputs=[duration_label])
-    url_input.change(fn=estimate_duration, inputs=[file_input, url_input], outputs=[duration_label])
 
     # Main generate function
     def process_and_enable_download(file, url, topic, fmt, style):
