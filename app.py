@@ -254,7 +254,7 @@ with gr.Blocks(css=custom_css, title="VoiceVerse") as demo:
             # NEW — URL input
             gr.HTML('<p class="section-label" style="margin-top:8px">— or paste a URL —</p>')
             url_input = gr.Textbox(
-                label="",
+                label="Paste a URL instead",
                 placeholder="https://example.com/article or blog post URL...",
                 lines=1
             )
